@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rcs-universal-benchmark"
+dynamic = ["version"]
+description = "RCS Universal Benchmark: reproducible, provider-independent benchmark of Linux inference infrastructure"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = []
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: POSIX :: Linux",
+    "Environment :: Console",
+]
+
+[project.urls]
+Repository = "https://github.com/Rain-Autumn/rcs-universal-ai-benchmark-public"
+Changelog = "https://github.com/Rain-Autumn/rcs-universal-ai-benchmark-public/blob/main/CHANGELOG.md"
+
+[project.scripts]
+rcsbench = "rcsbench.cli:main"
+
+[tool.setuptools]
+packages = ["rcsbench", "rcsbench.schema", "rcsbench.catalog"]
+
+[tool.setuptools.dynamic]
+version = {attr = "rcsbench.__version__"}
+
+[tool.setuptools.package-data]
+"rcsbench.schema" = ["*.json"]
+"rcsbench.catalog" = ["*.json"]

@@ -1,0 +1,4 @@
+qwen2.5-0.5b-instruct-q4_k_m ngl=999 peak_kB VmRSS=843900 RssAnon=282348 RssFile=573624
+qwen2.5-0.5b-instruct-q4_k_m ngl=0 peak_kB VmRSS=788800 RssAnon=220580 RssFile=572308
+qwen2.5-3b-instruct-q4_k_m ngl=999 peak_kB VmRSS=2420140 RssAnon=275132 RssFile=2149656
+qwen2.5-3b-instruct-q4_k_m ngl=0 peak_kB VmRSS=3650760 RssAnon=1506840 RssFile=2148032

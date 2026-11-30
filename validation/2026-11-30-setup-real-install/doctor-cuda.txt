@@ -1,0 +1,16 @@
+rcsbench doctor (rcsbench 1.0.0rc2.dev0)
+  [ok  ] python        Python 3.13.5
+  [ok  ] platform      Linux 6.6.114.1-microsoft-standard-WSL2 x86_64 (WSL2)
+  [ok  ] package       rcsbench 1.0.0rc2.dev0; catalog rcs-default v1 (4 models)
+  [info] jsonschema    jsonschema not installed (optional; the built-in validator is used)
+  [ok  ] cpu           usable threads 16 (cgroup quota None, affinity 16)
+  [ok  ] memory        available 7.1 GiB (host MemAvailable), usable after reserves 4.1 GiB
+  [ok  ] disk          free disk 213.7 GiB at current directory
+  [info] gpu           NVIDIA NVIDIA GeForce RTX 4060 Laptop GPU, VRAM 8.0 GiB, driver 592.82 (nvidia-smi)
+  [info] gpu_access    device nodes: /dev/dxg
+  [ok  ] engine        llama.cpp 1.1.0-dev build 1 commit 1715275
+  [ok  ] engine_flags  required llama-bench options present
+  [ok  ] backends      CPU, CUDA (CUDA0)
+  [ok  ] engine_origin managed by rcsbench setup: llama.cpp v1.1.0 (cuda), commit 1715275, built 2026-11-30T10:47:34Z - the revision validated by RCS
+  [ok  ] smoke_engine  llama-simple found (end-to-end text check available)
+ready: 1 (CPU + CUDA)

@@ -1,0 +1,16 @@
+39:llama_prepare_model_devices: using device CUDA0 (NVIDIA GeForce RTX 4060 Laptop GPU) (0000:01:00.0) - 7096 MiB free
+859:load_tensors: offloading output layer to GPU
+860:load_tensors: offloading 23 repeating layers to GPU
+861:load_tensors: offloaded 25/25 layers to GPU
+862:load_tensors:   CPU_Mapped model buffer size =    89.26 MiB
+863:load_tensors:        CUDA0 model buffer size =   373.73 MiB
+907:llama_kv_cache:      CUDA0 KV buffer size =     3.00 MiB
+1811:sched_reserve:      CUDA0 compute buffer size =    76.00 MiB
+1812:sched_reserve:  CUDA_Host compute buffer size =     1.82 MiB
+1826:~llama_context:      CUDA0 compute buffer size is  76.0039 MiB, matches expectation of  76.0039 MiB
+1827:~llama_context:  CUDA_Host compute buffer size is   1.8174 MiB, matches expectation of   1.8174 MiB
+1870:llama_kv_cache:      CUDA0 KV buffer size =     3.00 MiB
+2774:sched_reserve:      CUDA0 compute buffer size =    19.00 MiB
+2775:sched_reserve:  CUDA_Host compute buffer size =     0.45 MiB
+2789:~llama_context:      CUDA0 compute buffer size is  19.0010 MiB, matches expectation of  19.0010 MiB
+2790:~llama_context:  CUDA_Host compute buffer size is   0.4543 MiB, matches expectation of   0.4543 MiB

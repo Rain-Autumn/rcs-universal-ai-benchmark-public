@@ -1,0 +1,986 @@
+{
+  "schema": "rcsbench.inference",
+  "schema_version": "1.2.0",
+  "tool": {
+    "name": "rcsbench",
+    "version": "0.3.0.dev1"
+  },
+  "protocol": {
+    "name": "llm-inference",
+    "engine": "llama.cpp/llama-bench",
+    "version": "1"
+  },
+  "campaign_id": "04-infer-cpu-0.5b",
+  "run_id": "6b9d6ac0-8be5-4209-85ce-608e430da0f2",
+  "started_at": "2026-11-28T23:36:48Z",
+  "finished_at": "2026-11-28T23:36:52Z",
+  "outcome": {
+    "model_loaded": 1,
+    "inference_ok": 1,
+    "model_run_verified": 1,
+    "status": "success",
+    "reason_code": null,
+    "reason": null,
+    "user_interrupted": 0,
+    "flags": []
+  },
+  "config": {
+    "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "engine": "llama-bench",
+    "smoke_engine": "llama-simple",
+    "threads": 4,
+    "n_prompt": 128,
+    "n_gen": 32,
+    "repetitions": 3,
+    "warmup": true,
+    "timeout_s": 600,
+    "smoke_n_gen": 16,
+    "smoke_timeout_s": 120,
+    "time_budget_s": 900,
+    "memory_margin": 1073741824,
+    "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "kill_grace_s": 5,
+    "nice": 0,
+    "backend": "cpu",
+    "gpu_layers": null,
+    "device": null,
+    "vram_reserve": 1073741824,
+    "vram_reserve_fraction": 0.05,
+    "backend_overhead": 536870912
+  },
+  "model": {
+    "file_name": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "size_bytes": 491400032,
+    "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "expected_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "gguf_magic": 1,
+    "shards": [
+      {
+        "file_name": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+        "size_bytes": 491400032,
+        "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+        "gguf_magic": 1
+      }
+    ],
+    "status": "success",
+    "reason_code": null,
+    "reason": null
+  },
+  "engine": {
+    "path": "llama-bench",
+    "available": 1,
+    "status": "success",
+    "reason_code": null,
+    "reason": null
+  },
+  "memory_check": {
+    "usable_bytes": 7495139328,
+    "required_bytes": 1565141856,
+    "basis": "host_mem_available: host MemAvailable (no cgroup memory limit) >= model size + margin (estimate)",
+    "status": "success",
+    "reason_code": null,
+    "reason": null,
+    "note": "host MemAvailable 7495139328 B (not a limit when a cgroup limit applies); cgroup memory.max None B, memory.current 1400807424 B; flags: none"
+  },
+  "bench": {
+    "executed": 1,
+    "status": "success",
+    "reason_code": null,
+    "reason": null,
+    "returncode": 0,
+    "duration_s": 3.206,
+    "command": [
+      "<engine>",
+      "-m",
+      "<model-file>",
+      "-p",
+      "128",
+      "-n",
+      "32",
+      "-t",
+      "4",
+      "-r",
+      "3",
+      "-ngl",
+      "0",
+      "-o",
+      "json",
+      "-dev",
+      "none"
+    ],
+    "build_commit": "1715275",
+    "build_number": 1,
+    "engine_params": {
+      "n_batch": 2048,
+      "n_ubatch": 512,
+      "n_threads": 4,
+      "cpu_mask": "0x0",
+      "cpu_strict": false,
+      "poll": 50,
+      "type_k": "f16",
+      "type_v": "f16",
+      "n_gpu_layers": 0,
+      "flash_attn": -1,
+      "load_mode": "auto",
+      "repack": true,
+      "backends": "CUDA",
+      "devices": "none"
+    },
+    "engine_output": [
+      {
+        "build_commit": "1715275",
+        "build_number": 1,
+        "cpu_info": "13th Gen Intel(R) Core(TM) i7-13620H",
+        "gpu_info": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "backends": "CUDA",
+        "model_filename": "<model-file>",
+        "model_type": "qwen2 1B Q4_K - Medium",
+        "model_size": 485452288,
+        "model_n_params": 630167424,
+        "n_batch": 2048,
+        "n_ubatch": 512,
+        "n_threads": 4,
+        "cpu_mask": "0x0",
+        "cpu_strict": false,
+        "poll": 50,
+        "type_k": "f16",
+        "type_v": "f16",
+        "n_gpu_layers": 0,
+        "n_cpu_moe": 0,
+        "split_mode": "layer",
+        "main_gpu": 0,
+        "no_kv_offload": false,
+        "flash_attn": -1,
+        "devices": "none",
+        "tensor_split": "0.00",
+        "tensor_buft_overrides": "none",
+        "load_mode": "auto",
+        "lazy_mode": "auto",
+        "embeddings": false,
+        "no_op_offload": 0,
+        "no_host": false,
+        "repack": true,
+        "fit_target": 0,
+        "fit_min_ctx": 0,
+        "n_prompt": 128,
+        "n_gen": 0,
+        "n_depth": 0,
+        "test_time": "2026-11-28T23:36:49Z",
+        "avg_ns": 432945497,
+        "stddev_ns": 23041199,
+        "avg_ts": 296.208536,
+        "stddev_ts": 15.771751,
+        "samples_ns": [
+          410039861,
+          432676760,
+          456119872
+        ],
+        "samples_ts": [
+          312.165,
+          295.833,
+          280.628
+        ]
+      },
+      {
+        "build_commit": "1715275",
+        "build_number": 1,
+        "cpu_info": "13th Gen Intel(R) Core(TM) i7-13620H",
+        "gpu_info": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "backends": "CUDA",
+        "model_filename": "<model-file>",
+        "model_type": "qwen2 1B Q4_K - Medium",
+        "model_size": 485452288,
+        "model_n_params": 630167424,
+        "n_batch": 2048,
+        "n_ubatch": 512,
+        "n_threads": 4,
+        "cpu_mask": "0x0",
+        "cpu_strict": false,
+        "poll": 50,
+        "type_k": "f16",
+        "type_v": "f16",
+        "n_gpu_layers": 0,
+        "n_cpu_moe": 0,
+        "split_mode": "layer",
+        "main_gpu": 0,
+        "no_kv_offload": false,
+        "flash_attn": -1,
+        "devices": "none",
+        "tensor_split": "0.00",
+        "tensor_buft_overrides": "none",
+        "load_mode": "auto",
+        "lazy_mode": "auto",
+        "embeddings": false,
+        "no_op_offload": 0,
+        "no_host": false,
+        "repack": true,
+        "fit_target": 0,
+        "fit_min_ctx": 0,
+        "n_prompt": 0,
+        "n_gen": 32,
+        "n_depth": 0,
+        "test_time": "2026-11-28T23:36:51Z",
+        "avg_ns": 374782924,
+        "stddev_ns": 9723880,
+        "avg_ts": 85.420719,
+        "stddev_ts": 2.194791,
+        "samples_ns": [
+          385571686,
+          366694951,
+          372082136
+        ],
+        "samples_ts": [
+          82.9936,
+          87.266,
+          86.0025
+        ]
+      }
+    ],
+    "model_type": "qwen2 1B Q4_K - Medium",
+    "model_size": 485452288,
+    "model_n_params": 630167424,
+    "cpu_info": "13th Gen Intel(R) Core(TM) i7-13620H"
+  },
+  "tests": [
+    {
+      "test": "pp",
+      "n_prompt": 128,
+      "n_gen": 0,
+      "n_threads": 4,
+      "samples_ts": [
+        312.165,
+        295.833,
+        280.628
+      ],
+      "samples_ns": [
+        410039861,
+        432676760,
+        456119872
+      ],
+      "stats": {
+        "unit": "tokens/s",
+        "n": 3,
+        "mean": 296.20866666666666,
+        "median": 295.833,
+        "stdev": 15.771855830349638,
+        "cv": 0.05324576086120473,
+        "min": 280.628,
+        "max": 312.165,
+        "values": [
+          312.165,
+          295.833,
+          280.628
+        ]
+      },
+      "engine_avg_ts": 296.208536,
+      "engine_stddev_ts": 15.771751,
+      "expected_samples": 3,
+      "complete": 1
+    },
+    {
+      "test": "tg",
+      "n_prompt": 0,
+      "n_gen": 32,
+      "n_threads": 4,
+      "samples_ts": [
+        82.9936,
+        87.266,
+        86.0025
+      ],
+      "samples_ns": [
+        385571686,
+        366694951,
+        372082136
+      ],
+      "stats": {
+        "unit": "tokens/s",
+        "n": 3,
+        "mean": 85.42070000000001,
+        "median": 86.0025,
+        "stdev": 2.194816363616785,
+        "cv": 0.02569419781875804,
+        "min": 82.9936,
+        "max": 87.266,
+        "values": [
+          82.9936,
+          87.266,
+          86.0025
+        ]
+      },
+      "engine_avg_ts": 85.420719,
+      "engine_stddev_ts": 2.194791,
+      "expected_samples": 3,
+      "complete": 1
+    }
+  ],
+  "memory": {
+    "peak_rss_bytes": 807538688,
+    "method": "getrusage(RUSAGE_CHILDREN).ru_maxrss after the engine process exited",
+    "oom_kill_events_delta": 0
+  },
+  "smoke": {
+    "executed": 1,
+    "status": "success",
+    "reason_code": null,
+    "reason": null,
+    "command": [
+      "<smoke-engine>",
+      "-m",
+      "<model-file>",
+      "-n",
+      "16",
+      "-ngl",
+      "0",
+      "The capital of France is"
+    ],
+    "duration_s": 0.616,
+    "output_excerpt": "The capital of France is Paris. It is the largest city in Europe and the second largest in the world",
+    "note": "llama-simple uses its default thread count; end-to-end check, not measured"
+  },
+  "budgets": {
+    "time_budget_s": 900,
+    "time_used_s": 4.726
+  },
+  "accelerator": {
+    "requested": "cpu",
+    "selected": "cpu",
+    "device": null,
+    "fallback": 0,
+    "reason": null,
+    "engine_devices": [
+      {
+        "name": "CUDA0",
+        "backend": "cuda",
+        "description": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "total_bytes": 8584691712,
+        "free_bytes": 7440695296
+      }
+    ],
+    "engine_devices_status": "success",
+    "detected_gpus": [
+      {
+        "vendor": "NVIDIA",
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "vram_total_bytes": 8585740288,
+        "vram_used_bytes": 1592786944,
+        "vram_free_bytes": 6750732288,
+        "driver": "592.82",
+        "source": "nvidia-smi"
+      }
+    ],
+    "device_nodes": {
+      "/dev/nvidiactl": 0,
+      "/dev/dxg": 1,
+      "/dev/kfd": 0,
+      "/dev/dri": 0
+    },
+    "gpu_layers_requested": null,
+    "vram_check": null,
+    "kv_cache_estimate_bytes": null,
+    "model_dims": null,
+    "effective": "cpu",
+    "mode": "cpu",
+    "offload_verified": null,
+    "layers_offloaded": null,
+    "layers_total": null,
+    "engine_gpu_buffers_bytes": null,
+    "evidence": []
+  },
+  "vram": {
+    "status": "unavailable",
+    "reason": "not a GPU run",
+    "method": null,
+    "sampling_interval_s": null,
+    "baseline_bytes": null,
+    "peak_bytes": null,
+    "delta_bytes": null,
+    "device_mapping": null
+  },
+  "inventory": {
+    "schema": "rcsbench.inventory",
+    "schema_version": "1.0.0",
+    "tool": {
+      "name": "rcsbench",
+      "version": "0.3.0.dev1"
+    },
+    "protocol": {
+      "name": "inventory",
+      "version": "1"
+    },
+    "campaign_id": "04-infer-cpu-0.5b",
+    "run_id": "cac65fd0-780c-49f4-9ff4-2264ffe97694",
+    "started_at": "2026-11-28T23:36:48Z",
+    "finished_at": "2026-11-28T23:36:48Z",
+    "execution": {
+      "euid_is_root": false,
+      "command_timeout_s": 5.0,
+      "privacy": {
+        "policy_version": "1",
+        "excluded_by_design": [
+          "host name",
+          "IP addresses",
+          "MAC addresses",
+          "user names",
+          "home and working directories",
+          "machine-id / DMI serials and UUIDs",
+          "GPU UUIDs and PCI bus addresses",
+          "cgroup paths",
+          "environment variables",
+          "command stderr"
+        ],
+        "redaction_checks": [
+          "hostname",
+          "username",
+          "home_directory",
+          "machine_id",
+          "mac_address",
+          "ip_address"
+        ],
+        "checks_unavailable": [],
+        "redactions": {
+          "hostname": 0,
+          "username": 0,
+          "home_directory": 0,
+          "machine_id": 0,
+          "mac_address": 0,
+          "ip_address": 0
+        }
+      }
+    },
+    "environment": {
+      "os": {
+        "platform": {
+          "value": "linux",
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "python:sys.platform",
+          "reason": null
+        },
+        "os_id": {
+          "value": "debian",
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "file:/etc/os-release#ID",
+          "reason": null
+        },
+        "os_version_id": {
+          "value": "13",
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "file:/etc/os-release#VERSION_ID",
+          "reason": null
+        },
+        "os_pretty_name": {
+          "value": "Debian GNU/Linux 13 (trixie)",
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "file:/etc/os-release#PRETTY_NAME",
+          "reason": null
+        },
+        "kernel_release": {
+          "value": "6.6.114.1-microsoft-standard-WSL2",
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "syscall:uname#release",
+          "reason": null
+        },
+        "kernel_version": {
+          "value": "#1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025",
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "syscall:uname#version",
+          "reason": null
+        },
+        "architecture": {
+          "value": "x86_64",
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "syscall:uname#machine",
+          "reason": null
+        },
+        "libc": {
+          "value": "glibc 2.41",
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "python:platform.libc_ver",
+          "reason": null
+        },
+        "python_version": {
+          "value": "3.13.5",
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "python:platform.python_version",
+          "reason": null
+        },
+        "python_implementation": {
+          "value": "CPython",
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "python:platform.python_implementation",
+          "reason": null
+        }
+      },
+      "cpu": {
+        "model_name": {
+          "value": "13th Gen Intel(R) Core(TM) i7-13620H",
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "file:/proc/cpuinfo#model name",
+          "reason": null
+        },
+        "vendor_id": {
+          "value": "GenuineIntel",
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "file:/proc/cpuinfo#vendor_id",
+          "reason": null
+        },
+        "family": {
+          "value": "6",
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "file:/proc/cpuinfo#cpu family",
+          "reason": null
+        },
+        "model": {
+          "value": "186",
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "file:/proc/cpuinfo#model",
+          "reason": null
+        },
+        "stepping": {
+          "value": "2",
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "file:/proc/cpuinfo#stepping",
+          "reason": null
+        },
+        "sockets": {
+          "value": 1,
+          "unit": "count",
+          "status": "success",
+          "kind": "observed",
+          "source": "command:lscpu -J#Socket(s)",
+          "reason": null
+        },
+        "cores_per_socket": {
+          "value": 8,
+          "unit": "count",
+          "status": "success",
+          "kind": "observed",
+          "source": "command:lscpu -J#Core(s) per socket",
+          "reason": null
+        },
+        "threads_per_core": {
+          "value": 2,
+          "unit": "count",
+          "status": "success",
+          "kind": "observed",
+          "source": "command:lscpu -J#Thread(s) per core",
+          "reason": null
+        },
+        "numa_nodes": {
+          "value": 1,
+          "unit": "count",
+          "status": "success",
+          "kind": "observed",
+          "source": "command:lscpu -J#NUMA node(s)",
+          "reason": null
+        },
+        "max_mhz": {
+          "value": null,
+          "unit": "MHz",
+          "status": "unavailable",
+          "kind": "observed",
+          "source": "command:lscpu -J#CPU max MHz",
+          "reason": "field 'CPU max MHz' not present"
+        },
+        "l1d_cache": {
+          "value": "384 KiB (8 instances)",
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "command:lscpu -J#L1d cache",
+          "reason": null
+        },
+        "l2_cache": {
+          "value": "10 MiB (8 instances)",
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "command:lscpu -J#L2 cache",
+          "reason": null
+        },
+        "l3_cache": {
+          "value": "24 MiB (1 instance)",
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "command:lscpu -J#L3 cache",
+          "reason": null
+        },
+        "isa_flags": {
+          "value": [
+            "avx",
+            "avx2",
+            "avx_vnni",
+            "f16c",
+            "fma",
+            "sse4_2"
+          ],
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "file:/proc/cpuinfo#flags",
+          "reason": null,
+          "note": "subset of flags relevant to inference; full list not exported"
+        },
+        "logical_cpus_online": {
+          "value": 16,
+          "unit": "count",
+          "status": "success",
+          "kind": "observed",
+          "source": "file:/sys/devices/system/cpu/online",
+          "reason": null
+        },
+        "affinity_cpus": {
+          "value": 16,
+          "unit": "count",
+          "status": "success",
+          "kind": "observed",
+          "source": "syscall:sched_getaffinity",
+          "reason": null
+        },
+        "affinity_list": {
+          "value": "0-15",
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "syscall:sched_getaffinity",
+          "reason": null
+        },
+        "effective_cpus": {
+          "value": 16,
+          "unit": "cpu",
+          "status": "success",
+          "kind": "derived",
+          "source": "derived:logical_cpus_online,affinity_cpus",
+          "reason": null,
+          "note": "min of available limits; a quota is CPU time share, not dedicated cores"
+        }
+      },
+      "memory": {
+        "mem_total": {
+          "value": 8139128832,
+          "unit": "B",
+          "status": "success",
+          "kind": "observed",
+          "source": "file:/proc/meminfo#MemTotal",
+          "reason": null
+        },
+        "mem_available": {
+          "value": 7492988928,
+          "unit": "B",
+          "status": "success",
+          "kind": "observed",
+          "source": "file:/proc/meminfo#MemAvailable",
+          "reason": null,
+          "note": "instantaneous value at collection time"
+        },
+        "swap_total": {
+          "value": 2147483648,
+          "unit": "B",
+          "status": "success",
+          "kind": "observed",
+          "source": "file:/proc/meminfo#SwapTotal",
+          "reason": null
+        },
+        "hugepage_size": {
+          "value": 2097152,
+          "unit": "B",
+          "status": "success",
+          "kind": "observed",
+          "source": "file:/proc/meminfo#Hugepagesize",
+          "reason": null
+        },
+        "rlimit_as": {
+          "value": "unlimited",
+          "unit": "B",
+          "status": "success",
+          "kind": "observed",
+          "source": "syscall:getrlimit(RLIMIT_AS)",
+          "reason": null,
+          "note": "virtual address-space limit (soft), not resident memory"
+        },
+        "effective_memory_limit": {
+          "value": 8139128832,
+          "unit": "B",
+          "status": "success",
+          "kind": "derived",
+          "source": "derived:mem_total",
+          "reason": null,
+          "note": "min(MemTotal, cgroup memory.max)"
+        }
+      },
+      "cgroup": {
+        "version": {
+          "value": "2",
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "file:/proc/self/cgroup",
+          "reason": null
+        },
+        "cpu_max_raw": {
+          "value": "max 100000",
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "file:/sys/fs/cgroup/<own cgroup>/cpu.max",
+          "reason": null
+        },
+        "cpu_quota_cpus": {
+          "value": "unlimited",
+          "unit": "cpu",
+          "status": "success",
+          "kind": "derived",
+          "source": "file:/sys/fs/cgroup/<own cgroup and ancestors>/cpu.max",
+          "reason": null,
+          "note": "minimum over 1 cgroup level(s); quota/period: CPU time share, not dedicated cores"
+        },
+        "cpuset_cpus_effective": {
+          "value": null,
+          "unit": null,
+          "status": "unavailable",
+          "kind": "observed",
+          "source": "file:/sys/fs/cgroup/<own cgroup>/cpuset.cpus.effective",
+          "reason": "cpuset.cpus.effective not present in own cgroup"
+        },
+        "memory_max": {
+          "value": "unlimited",
+          "unit": "B",
+          "status": "success",
+          "kind": "derived",
+          "source": "file:/sys/fs/cgroup/<own cgroup and ancestors>/memory.max",
+          "reason": null,
+          "note": "minimum over 1 cgroup level(s)"
+        },
+        "memory_high": {
+          "value": "unlimited",
+          "unit": "B",
+          "status": "success",
+          "kind": "derived",
+          "source": "file:/sys/fs/cgroup/<own cgroup and ancestors>/memory.high",
+          "reason": null,
+          "note": "minimum over 1 cgroup level(s)"
+        },
+        "pids_max": {
+          "value": 9302,
+          "unit": "count",
+          "status": "success",
+          "kind": "derived",
+          "source": "file:/sys/fs/cgroup/<own cgroup and ancestors>/pids.max",
+          "reason": null,
+          "note": "minimum over 1 cgroup level(s)"
+        }
+      },
+      "virtualization": {
+        "systemd_detect_virt": {
+          "value": "wsl",
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "command:systemd-detect-virt",
+          "reason": null
+        },
+        "cpu_hypervisor_flag": {
+          "value": true,
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "file:/proc/cpuinfo#flags",
+          "reason": null
+        },
+        "lscpu_hypervisor_vendor": {
+          "value": "Microsoft",
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "command:lscpu -J#Hypervisor vendor",
+          "reason": null
+        },
+        "lscpu_virtualization_type": {
+          "value": "full",
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "command:lscpu -J#Virtualization type",
+          "reason": null
+        },
+        "dmi_sys_vendor": {
+          "value": null,
+          "unit": null,
+          "status": "unavailable",
+          "kind": "observed",
+          "source": "file:/sys/class/dmi/id/sys_vendor",
+          "reason": "not found"
+        },
+        "dmi_product_name": {
+          "value": null,
+          "unit": null,
+          "status": "unavailable",
+          "kind": "observed",
+          "source": "file:/sys/class/dmi/id/product_name",
+          "reason": "not found"
+        },
+        "steal_ratio_since_boot": {
+          "value": 0.0,
+          "unit": "ratio",
+          "status": "success",
+          "kind": "derived",
+          "source": "file:/proc/stat#cpu",
+          "reason": null,
+          "note": "steal/total jiffies since boot; not current contention"
+        },
+        "is_virtualized": {
+          "value": true,
+          "unit": null,
+          "status": "success",
+          "kind": "heuristic",
+          "source": "heuristic:systemd_detect_virt,cpu_hypervisor_flag,lscpu_hypervisor_vendor",
+          "reason": null,
+          "note": "indicators: systemd-detect-virt=wsl; cpu hypervisor flag; lscpu hypervisor vendor"
+        }
+      },
+      "gpu": {
+        "nvidia": {
+          "value": [
+            {
+              "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+              "memory_total_bytes": 8585740288,
+              "driver_version": "592.82",
+              "compute_capability": "8.9"
+            }
+          ],
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "command:nvidia-smi --query-gpu",
+          "reason": null,
+          "note": "memory.total reported in MiB, converted to bytes"
+        },
+        "drm_devices": {
+          "value": null,
+          "unit": null,
+          "status": "unavailable",
+          "kind": "observed",
+          "source": "file:/sys/class/drm/card*/device/vendor",
+          "reason": "no DRM card with a PCI vendor ID"
+        }
+      },
+      "storage": {
+        "block_devices": {
+          "value": [
+            {
+              "name": "sda",
+              "size_bytes": 382496768,
+              "rotational": true,
+              "removable": false
+            },
+            {
+              "name": "sdb",
+              "size_bytes": 151486464,
+              "rotational": true,
+              "removable": false
+            },
+            {
+              "name": "sdc",
+              "size_bytes": 2147487744,
+              "rotational": true,
+              "removable": false
+            },
+            {
+              "name": "sdd",
+              "size_bytes": 1099511627776,
+              "rotational": true,
+              "removable": false
+            }
+          ],
+          "unit": null,
+          "status": "success",
+          "kind": "observed",
+          "source": "file:/sys/block/*/{size,queue/rotational,removable}",
+          "reason": null,
+          "note": "loop and ram devices excluded"
+        }
+      }
+    },
+    "limitations": [
+      "Snapshot at collection time: MemAvailable and since-boot counters change between runs.",
+      "cgroup v1 hierarchies are not interpreted (reported as incompatible).",
+      "cgroup CPU quota is a time-share limit; it does not imply dedicated physical cores.",
+      "Virtualization indicators come from the guest kernel/firmware; providers can hide or genericize them. 'is_virtualized' is a heuristic, not a measurement.",
+      "steal_ratio_since_boot is cumulative since boot; 0 can also mean the hypervisor does not report steal time.",
+      "GPU details are reported for NVIDIA via nvidia-smi only; other GPUs appear only as DRM vendor IDs.",
+      "Privacy redaction matches identifiers discoverable without root plus a generic MAC pattern; see execution.privacy for what was checked."
+    ]
+  },
+  "execution": {
+    "privacy": {
+      "policy_version": "1",
+      "excluded_by_design": [
+        "host name",
+        "IP addresses",
+        "MAC addresses",
+        "user names",
+        "home and working directories",
+        "machine-id / DMI serials and UUIDs",
+        "GPU UUIDs and PCI bus addresses",
+        "cgroup paths",
+        "environment variables",
+        "command stderr"
+      ],
+      "redaction_checks": [
+        "hostname",
+        "username",
+        "home_directory",
+        "machine_id",
+        "mac_address",
+        "ip_address"
+      ],
+      "checks_unavailable": [],
+      "redactions": {
+        "hostname": 0,
+        "username": 0,
+        "home_directory": 0,
+        "machine_id": 0,
+        "mac_address": 0,
+        "ip_address": 0
+      }
+    }
+  },
+  "limitations": [
+    "llama-bench measures prompt processing (pp) and token generation (tg) throughput only; it does not measure time to first token or the latency of a full conversation.",
+    "A model is reported as run only for the exact GGUF file tested; no compatibility with other models, sizes or quantizations is inferred.",
+    "Peak memory is the maximum resident set size of the engine process (getrusage RUSAGE_CHILDREN); memory-mapped model pages count only when resident; page cache and other processes are not included.",
+    "Results depend on the llama.cpp build (revision, compile flags, CPU features) recorded in the document; CPU-only measurement, no GPU.",
+    "In containers, CPU and memory figures from /proc describe the host; the cgroup limits recorded in the inventory are what the engine could actually use."
+  ]
+}

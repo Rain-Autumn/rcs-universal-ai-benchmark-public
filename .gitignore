@@ -1,0 +1,43 @@
+# Python caches and build artefacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets and credentials (never commit)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.token
+secrets/
+credentials*
+
+# Logs
+*.log
+logs/
+
+# Experimental outputs (inventories / results may describe real machines)
+/results/
+/*.json
+rcsbench-*/
+*.json.tmp
+.rcsbench-*.tmp
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

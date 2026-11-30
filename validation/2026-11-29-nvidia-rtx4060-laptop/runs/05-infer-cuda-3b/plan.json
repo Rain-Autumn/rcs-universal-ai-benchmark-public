@@ -1,0 +1,166 @@
+{
+  "schema": "rcsbench.inference.plan",
+  "tool_version": "0.3.0.dev1",
+  "config": {
+    "model": "qwen2.5-3b-instruct-q4_k_m.gguf",
+    "engine": "llama-bench",
+    "smoke_engine": "llama-simple",
+    "threads": 4,
+    "n_prompt": 128,
+    "n_gen": 32,
+    "repetitions": 3,
+    "warmup": true,
+    "timeout_s": 600,
+    "smoke_n_gen": 16,
+    "smoke_timeout_s": 120,
+    "time_budget_s": 900,
+    "memory_margin": 1073741824,
+    "model_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+    "kill_grace_s": 5,
+    "nice": 0,
+    "backend": "cuda",
+    "gpu_layers": null,
+    "device": null,
+    "vram_reserve": 1073741824,
+    "vram_reserve_fraction": 0.05,
+    "backend_overhead": 536870912
+  },
+  "model": {
+    "file_name": "qwen2.5-3b-instruct-q4_k_m.gguf",
+    "size_bytes": 2104932768,
+    "sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+    "expected_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+    "gguf_magic": 1,
+    "shards": [
+      {
+        "file_name": "qwen2.5-3b-instruct-q4_k_m.gguf",
+        "size_bytes": 2104932768,
+        "sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+        "gguf_magic": 1
+      }
+    ],
+    "status": "success",
+    "reason_code": null,
+    "reason": null
+  },
+  "engine": {
+    "path": "llama-bench",
+    "available": 1,
+    "status": "success",
+    "reason_code": null,
+    "reason": null
+  },
+  "smoke_engine": {
+    "path": "llama-simple",
+    "available": 1,
+    "status": "success",
+    "reason_code": null,
+    "reason": null
+  },
+  "memory_check": {
+    "usable_bytes": 7471157248,
+    "required_bytes": 3178674592,
+    "basis": "host_mem_available: host MemAvailable (no cgroup memory limit) >= model size + margin (estimate)",
+    "status": "success",
+    "reason_code": null,
+    "reason": null,
+    "note": "host MemAvailable 7471157248 B (not a limit when a cgroup limit applies); cgroup memory.max None B, memory.current 2301456384 B; flags: none"
+  },
+  "accelerator": {
+    "requested": "cuda",
+    "selected": "cuda",
+    "device": {
+      "name": "CUDA0",
+      "backend": "cuda",
+      "description": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "total_bytes": 8584691712,
+      "free_bytes": 7440695296
+    },
+    "fallback": 0,
+    "reason": null,
+    "engine_devices": [
+      {
+        "name": "CUDA0",
+        "backend": "cuda",
+        "description": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "total_bytes": 8584691712,
+        "free_bytes": 7440695296
+      }
+    ],
+    "engine_devices_status": "success",
+    "detected_gpus": [
+      {
+        "vendor": "NVIDIA",
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "vram_total_bytes": 8585740288,
+        "vram_used_bytes": 1590689792,
+        "vram_free_bytes": 6752829440,
+        "driver": "592.82",
+        "source": "nvidia-smi"
+      }
+    ],
+    "device_nodes": {
+      "/dev/nvidiactl": 0,
+      "/dev/dxg": 1,
+      "/dev/kfd": 0,
+      "/dev/dri": 0
+    },
+    "gpu_layers_requested": 999,
+    "vram_check": {
+      "ok": true,
+      "device": "CUDA0",
+      "free_bytes": 7440695296,
+      "total_bytes": 8584691712,
+      "reserve_bytes": 1073741824,
+      "usable_bytes": 6366953472,
+      "need_bytes": 2647701920,
+      "free_source": "engine (llama-bench --list-devices)",
+      "need_basis": "estimate: offloaded weights + KV cache + backend overhead",
+      "reason": null
+    },
+    "kv_cache_estimate_bytes": 5898240,
+    "model_dims": {
+      "layers": 36,
+      "kv_heads": 2,
+      "head_dim_k": 128,
+      "head_dim_v": 128
+    },
+    "engine_has_gpu": 1,
+    "gpu_weight_fraction": 1.0
+  },
+  "commands": {
+    "bench": [
+      "<engine>",
+      "-m",
+      "<model-file>",
+      "-p",
+      "128",
+      "-n",
+      "32",
+      "-t",
+      "4",
+      "-r",
+      "3",
+      "-ngl",
+      "999",
+      "-o",
+      "json",
+      "-dev",
+      "CUDA0",
+      "-v"
+    ],
+    "smoke": [
+      "<smoke-engine>",
+      "-m",
+      "<model-file>",
+      "-n",
+      "16",
+      "-ngl",
+      "999",
+      "The capital of France is"
+    ]
+  },
+  "upper_bound_s": 720,
+  "downloads": "none (rcsbench never downloads models or engines)"
+}

@@ -1,0 +1,1092 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rcsbench:schema:inference:1.2.0",
+  "title": "rcsbench LLM inference results (llama.cpp llama-bench), schema 1.2.0",
+  "description": "One measured GGUF model. The embedded inventory follows rcsbench.inventory 1.0.0 and is validated separately. 1.1.0 adds model.shards (every file of a split GGUF model) and model.size_bytes is the total size of all shards. 1.2.0 adds GPU backends: 'accelerator' (requested/selected/effective backend, device, offload evidence, VRAM pre-check) and 'vram' (observed VRAM).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schema_version",
+    "tool",
+    "protocol",
+    "campaign_id",
+    "run_id",
+    "started_at",
+    "finished_at",
+    "outcome",
+    "config",
+    "model",
+    "engine",
+    "memory_check",
+    "bench",
+    "tests",
+    "memory",
+    "smoke",
+    "budgets",
+    "inventory",
+    "execution",
+    "limitations",
+    "accelerator",
+    "vram"
+  ],
+  "properties": {
+    "schema": {
+      "const": "rcsbench.inference"
+    },
+    "schema_version": {
+      "const": "1.2.0"
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "const": "rcsbench"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "engine",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "const": "llm-inference"
+        },
+        "engine": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "campaign_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Za-z0-9._-]{1,64}$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "started_at": {
+      "$ref": "#/$defs/utc"
+    },
+    "finished_at": {
+      "$ref": "#/$defs/utc"
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model_loaded",
+        "inference_ok",
+        "model_run_verified",
+        "status",
+        "reason_code",
+        "reason",
+        "user_interrupted",
+        "flags"
+      ],
+      "properties": {
+        "model_loaded": {
+          "enum": [
+            0,
+            1,
+            null
+          ]
+        },
+        "inference_ok": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "model_run_verified": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "status": {
+          "enum": [
+            "success",
+            "failed",
+            "incompatible",
+            "unavailable",
+            "timeout",
+            "interrupted"
+          ]
+        },
+        "reason_code": {
+          "enum": [
+            null,
+            "model_missing",
+            "model_invalid",
+            "engine_missing",
+            "engine_incompatible",
+            "insufficient_resources",
+            "out_of_memory",
+            "timeout",
+            "engine_error",
+            "parse_error",
+            "user_interrupt",
+            "safety_stop",
+            "time_budget_exhausted",
+            "not_run",
+            "tool_missing",
+            "tool_error",
+            "backend_unavailable",
+            "insufficient_vram",
+            "gpu_offload_not_verified"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "user_interrupted": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "threads_exceed_cpu_budget"
+            ]
+          }
+        }
+      }
+    },
+    "config": {
+      "type": "object"
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file_name",
+        "size_bytes",
+        "sha256",
+        "expected_sha256",
+        "gguf_magic",
+        "status",
+        "reason_code",
+        "reason",
+        "shards"
+      ],
+      "properties": {
+        "file_name": {
+          "type": "string"
+        },
+        "size_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "expected_sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gguf_magic": {
+          "enum": [
+            0,
+            1,
+            null
+          ]
+        },
+        "status": {
+          "enum": [
+            "success",
+            "failed",
+            "incompatible",
+            "unavailable",
+            "timeout",
+            "interrupted"
+          ]
+        },
+        "reason_code": {
+          "enum": [
+            null,
+            "model_missing",
+            "model_invalid",
+            "engine_missing",
+            "engine_incompatible",
+            "insufficient_resources",
+            "out_of_memory",
+            "timeout",
+            "engine_error",
+            "parse_error",
+            "user_interrupt",
+            "safety_stop",
+            "time_budget_exhausted",
+            "not_run",
+            "tool_missing",
+            "tool_error",
+            "backend_unavailable",
+            "insufficient_vram",
+            "gpu_offload_not_verified"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "shards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "file_name",
+              "size_bytes",
+              "sha256",
+              "gguf_magic"
+            ],
+            "properties": {
+              "file_name": {
+                "type": "string"
+              },
+              "size_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "gguf_magic": {
+                "enum": [
+                  0,
+                  1
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "available",
+        "status",
+        "reason_code",
+        "reason"
+      ],
+      "properties": {
+        "path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "available": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "status": {
+          "enum": [
+            "success",
+            "failed",
+            "incompatible",
+            "unavailable",
+            "timeout",
+            "interrupted"
+          ]
+        },
+        "reason_code": {
+          "enum": [
+            null,
+            "model_missing",
+            "model_invalid",
+            "engine_missing",
+            "engine_incompatible",
+            "insufficient_resources",
+            "out_of_memory",
+            "timeout",
+            "engine_error",
+            "parse_error",
+            "user_interrupt",
+            "safety_stop",
+            "time_budget_exhausted",
+            "not_run",
+            "tool_missing",
+            "tool_error",
+            "backend_unavailable",
+            "insufficient_vram",
+            "gpu_offload_not_verified"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "memory_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "usable_bytes",
+        "required_bytes",
+        "basis",
+        "status",
+        "reason_code",
+        "reason"
+      ],
+      "properties": {
+        "usable_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "required_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "basis": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "failed",
+            "incompatible",
+            "unavailable",
+            "timeout",
+            "interrupted"
+          ]
+        },
+        "reason_code": {
+          "enum": [
+            null,
+            "model_missing",
+            "model_invalid",
+            "engine_missing",
+            "engine_incompatible",
+            "insufficient_resources",
+            "out_of_memory",
+            "timeout",
+            "engine_error",
+            "parse_error",
+            "user_interrupt",
+            "safety_stop",
+            "time_budget_exhausted",
+            "not_run",
+            "tool_missing",
+            "tool_error",
+            "backend_unavailable",
+            "insufficient_vram",
+            "gpu_offload_not_verified"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "bench": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "executed",
+        "status",
+        "reason_code",
+        "reason",
+        "returncode",
+        "duration_s",
+        "command",
+        "build_commit",
+        "build_number",
+        "engine_params",
+        "engine_output"
+      ],
+      "properties": {
+        "executed": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "status": {
+          "enum": [
+            "success",
+            "failed",
+            "incompatible",
+            "unavailable",
+            "timeout",
+            "interrupted"
+          ]
+        },
+        "reason_code": {
+          "enum": [
+            null,
+            "model_missing",
+            "model_invalid",
+            "engine_missing",
+            "engine_incompatible",
+            "insufficient_resources",
+            "out_of_memory",
+            "timeout",
+            "engine_error",
+            "parse_error",
+            "user_interrupt",
+            "safety_stop",
+            "time_budget_exhausted",
+            "not_run",
+            "tool_missing",
+            "tool_error",
+            "backend_unavailable",
+            "insufficient_vram",
+            "gpu_offload_not_verified"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "returncode": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "duration_s": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "command": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "build_commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "build_number": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "engine_params": {
+          "type": "object"
+        },
+        "engine_output": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object"
+          }
+        },
+        "model_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model_size": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "model_n_params": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "cpu_info": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "test",
+          "n_prompt",
+          "n_gen",
+          "n_threads",
+          "samples_ts",
+          "samples_ns",
+          "stats",
+          "engine_avg_ts",
+          "engine_stddev_ts",
+          "expected_samples",
+          "complete"
+        ],
+        "properties": {
+          "test": {
+            "enum": [
+              "pp",
+              "tg"
+            ]
+          },
+          "n_prompt": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "n_gen": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "n_threads": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "samples_ts": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "samples_ns": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "stats": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "unit",
+              "n",
+              "mean",
+              "median",
+              "stdev",
+              "cv",
+              "min",
+              "max",
+              "values"
+            ],
+            "properties": {
+              "unit": {
+                "const": "tokens/s"
+              },
+              "n": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "mean": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "median": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "stdev": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "cv": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "min": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "max": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "engine_avg_ts": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "engine_stddev_ts": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "expected_samples": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "complete": {
+            "enum": [
+              0,
+              1
+            ]
+          }
+        }
+      }
+    },
+    "memory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "peak_rss_bytes",
+        "method",
+        "oom_kill_events_delta"
+      ],
+      "properties": {
+        "peak_rss_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "method": {
+          "type": "string"
+        },
+        "oom_kill_events_delta": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "smoke": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "executed",
+        "status",
+        "reason_code",
+        "reason",
+        "command",
+        "duration_s",
+        "output_excerpt",
+        "note"
+      ],
+      "properties": {
+        "executed": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "status": {
+          "enum": [
+            "success",
+            "failed",
+            "incompatible",
+            "unavailable",
+            "timeout",
+            "interrupted"
+          ]
+        },
+        "reason_code": {
+          "enum": [
+            null,
+            "model_missing",
+            "model_invalid",
+            "engine_missing",
+            "engine_incompatible",
+            "insufficient_resources",
+            "out_of_memory",
+            "timeout",
+            "engine_error",
+            "parse_error",
+            "user_interrupt",
+            "safety_stop",
+            "time_budget_exhausted",
+            "not_run",
+            "tool_missing",
+            "tool_error",
+            "backend_unavailable",
+            "insufficient_vram",
+            "gpu_offload_not_verified"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "command": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "duration_s": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "output_excerpt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "time_budget_s",
+        "time_used_s"
+      ],
+      "properties": {
+        "time_budget_s": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "time_used_s": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "inventory": {
+      "type": "object"
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "privacy"
+      ],
+      "properties": {
+        "privacy": {
+          "type": "object"
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "accelerator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requested",
+        "selected",
+        "effective",
+        "mode",
+        "device",
+        "fallback",
+        "reason",
+        "engine_devices",
+        "engine_devices_status",
+        "detected_gpus",
+        "device_nodes",
+        "gpu_layers_requested",
+        "layers_offloaded",
+        "layers_total",
+        "offload_verified",
+        "engine_gpu_buffers_bytes",
+        "evidence",
+        "vram_check",
+        "kv_cache_estimate_bytes",
+        "model_dims"
+      ],
+      "properties": {
+        "requested": {
+          "enum": [
+            "cpu",
+            "cuda",
+            "hip",
+            "vulkan",
+            "auto"
+          ]
+        },
+        "selected": {
+          "enum": [
+            "cpu",
+            "cuda",
+            "hip",
+            "vulkan",
+            null
+          ]
+        },
+        "effective": {
+          "enum": [
+            "cpu",
+            "cuda",
+            "hip",
+            "vulkan",
+            null
+          ]
+        },
+        "mode": {
+          "enum": [
+            "cpu",
+            "gpu",
+            "hybrid",
+            null
+          ]
+        },
+        "device": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "fallback": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "engine_devices": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "engine_devices_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "detected_gpus": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "device_nodes": {
+          "type": "object"
+        },
+        "gpu_layers_requested": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "layers_offloaded": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "layers_total": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "offload_verified": {
+          "enum": [
+            0,
+            1,
+            null
+          ]
+        },
+        "engine_gpu_buffers_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "vram_check": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "kv_cache_estimate_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "model_dims": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "vram": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "reason",
+        "method",
+        "sampling_interval_s",
+        "baseline_bytes",
+        "peak_bytes",
+        "delta_bytes",
+        "device_mapping"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "success",
+            "unavailable"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sampling_interval_s": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "baseline_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "peak_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "delta_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "device_mapping": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+8ffe8cc0315fc3d6f6bc608365b716c77b7bea3a2cdb2b64c300c2d3acd13ce0  ./01-doctor.txt
+3801ad8df57e57297bebb94e5f70fd8540d0914bee00e674b3f464fbd39a38fb  ./02-plan.json
+34f96b71f398d8307cc006579db7d7ba8ec3b3a486ffd6c587f6337f4ca75d5e  ./03-campaign/infer-01-qwen2.5-0.5b-instruct-q4_k_m.json
+3c27f638bb1747c6e2f069cbdb80198c9bcb4ee2288966e0923b98744c6634fe  ./03-campaign/infer-02-qwen2.5-3b-instruct-q4_k_m.json
+54473b41ac4ddacf9d51a3fd82ce8f49b409e0d60e8e221a95e73a0256b1cf84  ./03-campaign/probe.json
+6a7b2b98ddf302a0dbdfd0861ef6a1f987aa0f2bda48927f55732bb68fdb868b  ./03-campaign/probe-report.md
+9b6027f50539c5195415ed1d19479a1b9deb1399771a39ac473b6649afc6b77c  ./03-gpumon.csv
+45c1e59653e38959333e1614b0a6fb1c0856a9d921fb84632b472e022cda010c  ./04-vram-refusal/probe.json
+8dc13d0a079a3ae675c8f76cbce496a0d665a243a75a13f9bf005c54a2f17361  ./04-vram-refusal/probe-report.md

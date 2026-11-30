@@ -1,0 +1,56 @@
+{
+  "schema": "rcsbench.engine",
+  "tag": "v1.1.0",
+  "commit": "171527522610996f5f0acf12334e185156ca8f44",
+  "backend": "cuda",
+  "source": "https://github.com/ggml-org/llama.cpp.git",
+  "published_at": "2026-11-26T09:16:47Z",
+  "built_at": "2026-11-30T10:47:34Z",
+  "cmake": [
+    "~/.local/share/rcsbench/engines/.staging-v1.1.0-cuda-240/src/build",
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DLLAMA_CURL=OFF",
+    "-DBUILD_SHARED_LIBS=OFF",
+    "-DCMAKE_BUILD_RPATH_USE_ORIGIN=ON",
+    "-DGGML_CUDA=ON",
+    "-DCMAKE_CUDA_COMPILER=~/rcs-gpu/cuda13/bin/nvcc"
+  ],
+  "steps": {
+    "clone": {
+      "status": "success",
+      "returncode": 0
+    },
+    "check": {
+      "status": "success",
+      "returncode": 0
+    },
+    "configure": {
+      "status": "success",
+      "returncode": 0
+    },
+    "build": {
+      "status": "success",
+      "returncode": 0
+    }
+  },
+  "checks": {
+    "version": "1.1.0-dev",
+    "commit": "1715275",
+    "backends": [
+      "cpu",
+      "cuda"
+    ],
+    "devices": [
+      {
+        "name": "CUDA0",
+        "backend": "cuda",
+        "description": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "total_bytes": 8584691712,
+        "free_bytes": 7440695296
+      }
+    ],
+    "missing_flags": []
+  },
+  "validated_by_rcs": 1,
+  "status": "validated_revision"
+}

@@ -1,0 +1,314 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rcsbench:schema:probe-manifest:1.1.0",
+  "title": "rcsbench probe manifest, schema 1.1.0",
+  "description": "Ordered list of GGUF models and limits for rcsbench probe. Models run in the listed order. Paths must be absolute (checked by rcsbench). 1.1.0 adds GPU backends (inference.backend/gpu_layers/device, VRAM reserves) and model dims.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schema_version",
+    "probe_id",
+    "engine",
+    "inference",
+    "limits",
+    "downloads",
+    "models"
+  ],
+  "properties": {
+    "schema": {
+      "const": "rcsbench.probe-manifest"
+    },
+    "schema_version": {
+      "const": "1.1.0"
+    },
+    "description": {
+      "type": "string"
+    },
+    "probe_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,40}$"
+    },
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bench"
+      ],
+      "properties": {
+        "bench": {
+          "type": "string",
+          "minLength": 1
+        },
+        "smoke": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "inference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "threads",
+        "n_prompt",
+        "n_gen",
+        "repetitions",
+        "timeout_s"
+      ],
+      "properties": {
+        "threads": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "n_prompt": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "n_gen": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "repetitions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "timeout_s": {
+          "type": "integer",
+          "minimum": 10
+        },
+        "backend": {
+          "enum": [
+            "cpu",
+            "cuda",
+            "hip",
+            "vulkan",
+            "auto"
+          ]
+        },
+        "gpu_layers": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "device": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Za-z]+[0-9]+$"
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "global_budget_s",
+        "max_threads",
+        "memory_margin_bytes",
+        "disk_margin_bytes",
+        "stop_on"
+      ],
+      "properties": {
+        "global_budget_s": {
+          "type": "integer",
+          "minimum": 60
+        },
+        "max_threads": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "memory_margin_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "disk_margin_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stop_on": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "out_of_memory",
+              "timeout",
+              "engine_error",
+              "parse_error",
+              "model_invalid",
+              "engine_incompatible",
+              "safety_stop",
+              "no_result",
+              "infer_timeout",
+              "gpu_offload_not_verified"
+            ]
+          }
+        },
+        "download_rate_bytes_per_s_assumed": {
+          "type": "number",
+          "minimum": 1
+        },
+        "vram_reserve_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "vram_reserve_fraction": {
+          "type": "number",
+          "minimum": 0
+        },
+        "backend_overhead_bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "thresholds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "min_pp_tokens_per_s": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "min_tg_tokens_per_s": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "downloads": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allowed"
+      ],
+      "properties": {
+        "allowed": {
+          "type": "boolean"
+        },
+        "dir": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "delete_after": {
+          "type": "boolean"
+        }
+      }
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "parameters_b",
+          "quantization",
+          "files"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]{1,64}$"
+          },
+          "parameters_b": {
+            "type": "number",
+            "minimum": 0
+          },
+          "quantization": {
+            "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "size_bytes",
+                "sha256"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9._-]+\\.gguf$"
+                },
+                "size_bytes": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          },
+          "license": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "local_dir": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url_base": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^https://[^\\s]+/$"
+          },
+          "timeout_s": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 10
+          },
+          "description": {
+            "type": "string"
+          },
+          "dims": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "layers",
+              "kv_heads",
+              "head_dim"
+            ],
+            "properties": {
+              "layers": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "kv_heads": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "head_dim": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

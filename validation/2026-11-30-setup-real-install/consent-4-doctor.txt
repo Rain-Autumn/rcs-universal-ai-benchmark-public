@@ -1,0 +1,14 @@
+rcsbench doctor (rcsbench 1.0.0rc2.dev0)
+  [ok  ] python        Python 3.13.5
+  [ok  ] platform      Linux 6.6.114.1-microsoft-standard-WSL2 x86_64 (WSL2)
+  [ok  ] package       rcsbench 1.0.0rc2.dev0; catalog rcs-default v1 (4 models)
+  [info] jsonschema    jsonschema not installed (optional; the built-in validator is used)
+  [ok  ] cpu           usable threads 16 (cgroup quota None, affinity 16)
+  [ok  ] memory        available 7.1 GiB (host MemAvailable), usable after reserves 4.1 GiB
+  [ok  ] disk          free disk 214.2 GiB at current directory
+  [info] gpu           NVIDIA NVIDIA GeForce RTX 4060 Laptop GPU, VRAM 8.0 GiB, driver 592.82 (nvidia-smi)
+  [info] gpu_access    device nodes: /dev/dxg
+  [FAIL] engine        llama-bench not found (no --engine, not in PATH)
+                       -> run `rcsbench setup` (finds engines, proposes the stable llama.cpp release and installs it only with your consent), or build llama.cpp yourself (docs/QUICKSTART.md) and pass --engine PATH
+  [info] smoke_engine  llama-simple not found (optional end-to-end text check)
+ready: 0 (fix the FAIL lines above)

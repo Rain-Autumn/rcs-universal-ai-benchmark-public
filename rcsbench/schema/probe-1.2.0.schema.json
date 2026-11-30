@@ -1,0 +1,355 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rcsbench:schema:probe:1.2.0",
+  "title": "rcsbench probe results (automated LLM limit search), schema 1.2.0",
+  "description": "Per-model rcsbench infer outcomes in manifest order, with a summary computed only from observations. Per-model infer documents are separate files. 1.1.0: models not reached yet have status 'pending' (partial documents only) and outcome.pending counts them; a completed document has no pending model. 1.2.0 adds GPU placement per model (measured backend, offload, VRAM) and the adaptive profile record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schema_version",
+    "tool",
+    "probe_id",
+    "run_id",
+    "started_at",
+    "finished_at",
+    "manifest_sha256",
+    "manifest",
+    "outcome",
+    "models",
+    "summary",
+    "inventory",
+    "execution",
+    "limitations",
+    "adaptive"
+  ],
+  "properties": {
+    "schema": {
+      "const": "rcsbench.probe"
+    },
+    "schema_version": {
+      "const": "1.2.0"
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "const": "rcsbench"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "probe_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,40}$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "started_at": {
+      "$ref": "#/$defs/utc"
+    },
+    "finished_at": {
+      "$ref": "#/$defs/utc"
+    },
+    "manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "manifest": {
+      "type": "object"
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "completed",
+        "user_interrupted",
+        "budget_exhausted",
+        "models_total",
+        "succeeded",
+        "failed",
+        "not_tested",
+        "interrupted",
+        "pending"
+      ],
+      "properties": {
+        "completed": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "user_interrupted": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "budget_exhausted": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "models_total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "succeeded": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "not_tested": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "interrupted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pending": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "order",
+          "parameters_b",
+          "quantization",
+          "status",
+          "reason_code",
+          "reason",
+          "prevalidation",
+          "files",
+          "download",
+          "infer",
+          "measured",
+          "meets_thresholds"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "parameters_b": {
+            "type": "number"
+          },
+          "quantization": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "succeeded",
+              "failed",
+              "not_tested",
+              "interrupted",
+              "pending"
+            ]
+          },
+          "reason_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "prevalidation": {
+            "type": "object"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "download": {
+            "type": "object"
+          },
+          "infer": {
+            "type": "object"
+          },
+          "measured": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "meets_thresholds": {
+            "enum": [
+              0,
+              1,
+              null
+            ]
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "largest_loaded",
+        "largest_completed",
+        "first_failure",
+        "last_success_before_first_failure",
+        "failed",
+        "not_tested",
+        "interrupted",
+        "upper_limit_reached",
+        "non_monotonic",
+        "largest_meeting_thresholds",
+        "size_basis",
+        "conclusion",
+        "effective_backends"
+      ],
+      "properties": {
+        "largest_loaded": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "largest_completed": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "first_failure": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_success_before_first_failure": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "failed": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "not_tested": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "interrupted": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "upper_limit_reached": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "non_monotonic": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "largest_meeting_thresholds": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "size_basis": {
+          "type": "string"
+        },
+        "conclusion": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "effective_backends": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "cpu",
+              "cuda",
+              "hip",
+              "vulkan"
+            ]
+          }
+        }
+      }
+    },
+    "inventory": {
+      "type": "object"
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "privacy",
+        "elapsed_s"
+      ],
+      "properties": {
+        "privacy": {
+          "type": "object"
+        },
+        "elapsed_s": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "adaptive": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "$defs": {
+    "utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    }
+  }
+}

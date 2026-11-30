@@ -1,0 +1,9 @@
+4b3f271e6f4e8a187578729969678ad2ef7396f4a95e345a48d751744c355e49  ./cpu-download/infer-01-qwen2.5-0.5b-instruct-q4_k_m.json
+a2cc6e0c425782acf0e57089e6aeb085ec5e17e1bad3a89af1249ffaee0d2157  ./cpu-download/infer-02-qwen2.5-3b-instruct-q4_k_m.json
+aad32bfe06afcad5b81e6302426ca88f9f679b3a08c2d697ec5a1562b28190ea  ./cpu-download/probe.json
+d5a7fb203986c883dd56a99bba22a8310ed287fc567c25b0f75781d41accd339  ./cpu-download/probe-report.md
+5be027dc79fea87c99960c9cd90c121599bdf5627232507d239c0b004d1c7b03  ./cuda-gpumon.csv
+33bd458f7f5bc441700bac7aeac97f669c5c789f0bcd059512efc5d0c1692f2f  ./cuda/infer-01-qwen2.5-0.5b-instruct-q4_k_m.json
+32a5bf6049d29836e8ee90e81bbe5afcfb357e797c67460ff7b9cc4e22fa18bd  ./cuda/infer-02-qwen2.5-3b-instruct-q4_k_m.json
+b8cd7f3ca58f9e16c21f55c1cf1a7a1d9844afc3e1762b852b7784ac6417b5d7  ./cuda/probe.json
+1c1205bae97383d983c779802cd21242d584559167b54ec4dfce3661ad94ca96  ./cuda/probe-report.md

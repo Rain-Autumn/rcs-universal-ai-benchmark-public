@@ -1,0 +1,1 @@
+rcsbench: configuration error: --gpu-layers 0 offloads nothing: it is not a GPU run; use --backend cpu

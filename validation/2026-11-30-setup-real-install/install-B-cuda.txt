@@ -1,0 +1,17 @@
+RCS Benchmark - llama.cpp engine setup
+
+Engines found:
+  - managed  compatible      ~/.local/share/rcsbench/engines/v1.1.0-cpu/bin/llama-bench  llama.cpp 1.1.0-dev commit 1715275 [validated by RCS]
+Current engine: ~/.local/share/rcsbench/engines/v1.1.0-cpu/bin/llama-bench (1.1.0-dev, commit 1715275)
+Latest stable release: v1.1.0 (commit 171527522610996f5f0acf12334e185156ca8f44, published 2026-11-26T09:16:47Z, source https://github.com/ggml-org/llama.cpp.git)
+Proposed backend: cuda (requested)
+Destination: ~/.local/share/rcsbench/engines/v1.1.0-cuda (user directory managed by RCS; existing engines are kept)
+Operations after your consent:
+  1. download: shallow git clone of tag v1.1.0 from https://github.com/ggml-org/llama.cpp.git (HTTPS) into a staging directory
+  2. verify that the clone is commit 171527522610996f5f0acf12334e185156ca8f44
+  3. compile with CMake (CUDA, targets llama-bench and llama-simple; several minutes; CUDA builds take longer)
+  4. check the new engine (version, options, devices, CUDA device) before activating it
+  5. activate it in its own directory; nothing else is changed; staging files are removed
+Installed and checked: ~/.local/share/rcsbench/engines/v1.1.0-cuda/bin/llama-bench (llama.cpp v1.1.0, commit 1715275, cuda).
+Use it explicitly: rcsbench doctor --engine ~/.local/share/rcsbench/engines/v1.1.0-cuda/bin/llama-bench  (and --engine ~/.local/share/rcsbench/engines/v1.1.0-cuda/bin/llama-bench for infer/probe).
+install B rc=0 in 834 s

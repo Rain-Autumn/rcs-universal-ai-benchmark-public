@@ -1,0 +1,545 @@
+{
+  "schema": "rcsbench.inventory",
+  "schema_version": "1.0.0",
+  "tool": {
+    "name": "rcsbench",
+    "version": "0.3.0.dev1"
+  },
+  "protocol": {
+    "name": "inventory",
+    "version": "1"
+  },
+  "campaign_id": "rtx4060-validation",
+  "run_id": "b7ea3b0f-5692-4aed-9cfd-a4a189adee21",
+  "started_at": "2026-11-28T23:44:31Z",
+  "finished_at": "2026-11-28T23:44:31Z",
+  "execution": {
+    "euid_is_root": false,
+    "command_timeout_s": 5.0,
+    "privacy": {
+      "policy_version": "1",
+      "excluded_by_design": [
+        "host name",
+        "IP addresses",
+        "MAC addresses",
+        "user names",
+        "home and working directories",
+        "machine-id / DMI serials and UUIDs",
+        "GPU UUIDs and PCI bus addresses",
+        "cgroup paths",
+        "environment variables",
+        "command stderr"
+      ],
+      "redaction_checks": [
+        "hostname",
+        "username",
+        "home_directory",
+        "machine_id",
+        "mac_address",
+        "ip_address"
+      ],
+      "checks_unavailable": [],
+      "redactions": {
+        "hostname": 0,
+        "username": 0,
+        "home_directory": 0,
+        "machine_id": 0,
+        "mac_address": 0,
+        "ip_address": 0
+      }
+    }
+  },
+  "environment": {
+    "os": {
+      "platform": {
+        "value": "linux",
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "python:sys.platform",
+        "reason": null
+      },
+      "os_id": {
+        "value": "debian",
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "file:/etc/os-release#ID",
+        "reason": null
+      },
+      "os_version_id": {
+        "value": "13",
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "file:/etc/os-release#VERSION_ID",
+        "reason": null
+      },
+      "os_pretty_name": {
+        "value": "Debian GNU/Linux 13 (trixie)",
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "file:/etc/os-release#PRETTY_NAME",
+        "reason": null
+      },
+      "kernel_release": {
+        "value": "6.6.114.1-microsoft-standard-WSL2",
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "syscall:uname#release",
+        "reason": null
+      },
+      "kernel_version": {
+        "value": "#1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025",
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "syscall:uname#version",
+        "reason": null
+      },
+      "architecture": {
+        "value": "x86_64",
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "syscall:uname#machine",
+        "reason": null
+      },
+      "libc": {
+        "value": "glibc 2.41",
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "python:platform.libc_ver",
+        "reason": null
+      },
+      "python_version": {
+        "value": "3.13.5",
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "python:platform.python_version",
+        "reason": null
+      },
+      "python_implementation": {
+        "value": "CPython",
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "python:platform.python_implementation",
+        "reason": null
+      }
+    },
+    "cpu": {
+      "model_name": {
+        "value": "13th Gen Intel(R) Core(TM) i7-13620H",
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "file:/proc/cpuinfo#model name",
+        "reason": null
+      },
+      "vendor_id": {
+        "value": "GenuineIntel",
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "file:/proc/cpuinfo#vendor_id",
+        "reason": null
+      },
+      "family": {
+        "value": "6",
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "file:/proc/cpuinfo#cpu family",
+        "reason": null
+      },
+      "model": {
+        "value": "186",
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "file:/proc/cpuinfo#model",
+        "reason": null
+      },
+      "stepping": {
+        "value": "2",
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "file:/proc/cpuinfo#stepping",
+        "reason": null
+      },
+      "sockets": {
+        "value": 1,
+        "unit": "count",
+        "status": "success",
+        "kind": "observed",
+        "source": "command:lscpu -J#Socket(s)",
+        "reason": null
+      },
+      "cores_per_socket": {
+        "value": 8,
+        "unit": "count",
+        "status": "success",
+        "kind": "observed",
+        "source": "command:lscpu -J#Core(s) per socket",
+        "reason": null
+      },
+      "threads_per_core": {
+        "value": 2,
+        "unit": "count",
+        "status": "success",
+        "kind": "observed",
+        "source": "command:lscpu -J#Thread(s) per core",
+        "reason": null
+      },
+      "numa_nodes": {
+        "value": 1,
+        "unit": "count",
+        "status": "success",
+        "kind": "observed",
+        "source": "command:lscpu -J#NUMA node(s)",
+        "reason": null
+      },
+      "max_mhz": {
+        "value": null,
+        "unit": "MHz",
+        "status": "unavailable",
+        "kind": "observed",
+        "source": "command:lscpu -J#CPU max MHz",
+        "reason": "field 'CPU max MHz' not present"
+      },
+      "l1d_cache": {
+        "value": "384 KiB (8 instances)",
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "command:lscpu -J#L1d cache",
+        "reason": null
+      },
+      "l2_cache": {
+        "value": "10 MiB (8 instances)",
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "command:lscpu -J#L2 cache",
+        "reason": null
+      },
+      "l3_cache": {
+        "value": "24 MiB (1 instance)",
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "command:lscpu -J#L3 cache",
+        "reason": null
+      },
+      "isa_flags": {
+        "value": [
+          "avx",
+          "avx2",
+          "avx_vnni",
+          "f16c",
+          "fma",
+          "sse4_2"
+        ],
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "file:/proc/cpuinfo#flags",
+        "reason": null,
+        "note": "subset of flags relevant to inference; full list not exported"
+      },
+      "logical_cpus_online": {
+        "value": 16,
+        "unit": "count",
+        "status": "success",
+        "kind": "observed",
+        "source": "file:/sys/devices/system/cpu/online",
+        "reason": null
+      },
+      "affinity_cpus": {
+        "value": 16,
+        "unit": "count",
+        "status": "success",
+        "kind": "observed",
+        "source": "syscall:sched_getaffinity",
+        "reason": null
+      },
+      "affinity_list": {
+        "value": "0-15",
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "syscall:sched_getaffinity",
+        "reason": null
+      },
+      "effective_cpus": {
+        "value": 16,
+        "unit": "cpu",
+        "status": "success",
+        "kind": "derived",
+        "source": "derived:logical_cpus_online,affinity_cpus",
+        "reason": null,
+        "note": "min of available limits; a quota is CPU time share, not dedicated cores"
+      }
+    },
+    "memory": {
+      "mem_total": {
+        "value": 8139128832,
+        "unit": "B",
+        "status": "success",
+        "kind": "observed",
+        "source": "file:/proc/meminfo#MemTotal",
+        "reason": null
+      },
+      "mem_available": {
+        "value": 7499096064,
+        "unit": "B",
+        "status": "success",
+        "kind": "observed",
+        "source": "file:/proc/meminfo#MemAvailable",
+        "reason": null,
+        "note": "instantaneous value at collection time"
+      },
+      "swap_total": {
+        "value": 2147483648,
+        "unit": "B",
+        "status": "success",
+        "kind": "observed",
+        "source": "file:/proc/meminfo#SwapTotal",
+        "reason": null
+      },
+      "hugepage_size": {
+        "value": 2097152,
+        "unit": "B",
+        "status": "success",
+        "kind": "observed",
+        "source": "file:/proc/meminfo#Hugepagesize",
+        "reason": null
+      },
+      "rlimit_as": {
+        "value": "unlimited",
+        "unit": "B",
+        "status": "success",
+        "kind": "observed",
+        "source": "syscall:getrlimit(RLIMIT_AS)",
+        "reason": null,
+        "note": "virtual address-space limit (soft), not resident memory"
+      },
+      "effective_memory_limit": {
+        "value": 8139128832,
+        "unit": "B",
+        "status": "success",
+        "kind": "derived",
+        "source": "derived:mem_total",
+        "reason": null,
+        "note": "min(MemTotal, cgroup memory.max)"
+      }
+    },
+    "cgroup": {
+      "version": {
+        "value": "2",
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "file:/proc/self/cgroup",
+        "reason": null
+      },
+      "cpu_max_raw": {
+        "value": "max 100000",
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "file:/sys/fs/cgroup/<own cgroup>/cpu.max",
+        "reason": null
+      },
+      "cpu_quota_cpus": {
+        "value": "unlimited",
+        "unit": "cpu",
+        "status": "success",
+        "kind": "derived",
+        "source": "file:/sys/fs/cgroup/<own cgroup and ancestors>/cpu.max",
+        "reason": null,
+        "note": "minimum over 1 cgroup level(s); quota/period: CPU time share, not dedicated cores"
+      },
+      "cpuset_cpus_effective": {
+        "value": null,
+        "unit": null,
+        "status": "unavailable",
+        "kind": "observed",
+        "source": "file:/sys/fs/cgroup/<own cgroup>/cpuset.cpus.effective",
+        "reason": "cpuset.cpus.effective not present in own cgroup"
+      },
+      "memory_max": {
+        "value": "unlimited",
+        "unit": "B",
+        "status": "success",
+        "kind": "derived",
+        "source": "file:/sys/fs/cgroup/<own cgroup and ancestors>/memory.max",
+        "reason": null,
+        "note": "minimum over 1 cgroup level(s)"
+      },
+      "memory_high": {
+        "value": "unlimited",
+        "unit": "B",
+        "status": "success",
+        "kind": "derived",
+        "source": "file:/sys/fs/cgroup/<own cgroup and ancestors>/memory.high",
+        "reason": null,
+        "note": "minimum over 1 cgroup level(s)"
+      },
+      "pids_max": {
+        "value": 9302,
+        "unit": "count",
+        "status": "success",
+        "kind": "derived",
+        "source": "file:/sys/fs/cgroup/<own cgroup and ancestors>/pids.max",
+        "reason": null,
+        "note": "minimum over 1 cgroup level(s)"
+      }
+    },
+    "virtualization": {
+      "systemd_detect_virt": {
+        "value": "wsl",
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "command:systemd-detect-virt",
+        "reason": null
+      },
+      "cpu_hypervisor_flag": {
+        "value": true,
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "file:/proc/cpuinfo#flags",
+        "reason": null
+      },
+      "lscpu_hypervisor_vendor": {
+        "value": "Microsoft",
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "command:lscpu -J#Hypervisor vendor",
+        "reason": null
+      },
+      "lscpu_virtualization_type": {
+        "value": "full",
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "command:lscpu -J#Virtualization type",
+        "reason": null
+      },
+      "dmi_sys_vendor": {
+        "value": null,
+        "unit": null,
+        "status": "unavailable",
+        "kind": "observed",
+        "source": "file:/sys/class/dmi/id/sys_vendor",
+        "reason": "not found"
+      },
+      "dmi_product_name": {
+        "value": null,
+        "unit": null,
+        "status": "unavailable",
+        "kind": "observed",
+        "source": "file:/sys/class/dmi/id/product_name",
+        "reason": "not found"
+      },
+      "steal_ratio_since_boot": {
+        "value": 0.0,
+        "unit": "ratio",
+        "status": "success",
+        "kind": "derived",
+        "source": "file:/proc/stat#cpu",
+        "reason": null,
+        "note": "steal/total jiffies since boot; not current contention"
+      },
+      "is_virtualized": {
+        "value": true,
+        "unit": null,
+        "status": "success",
+        "kind": "heuristic",
+        "source": "heuristic:systemd_detect_virt,cpu_hypervisor_flag,lscpu_hypervisor_vendor",
+        "reason": null,
+        "note": "indicators: systemd-detect-virt=wsl; cpu hypervisor flag; lscpu hypervisor vendor"
+      }
+    },
+    "gpu": {
+      "nvidia": {
+        "value": [
+          {
+            "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+            "memory_total_bytes": 8585740288,
+            "driver_version": "592.82",
+            "compute_capability": "8.9"
+          }
+        ],
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "command:nvidia-smi --query-gpu",
+        "reason": null,
+        "note": "memory.total reported in MiB, converted to bytes"
+      },
+      "drm_devices": {
+        "value": null,
+        "unit": null,
+        "status": "unavailable",
+        "kind": "observed",
+        "source": "file:/sys/class/drm/card*/device/vendor",
+        "reason": "no DRM card with a PCI vendor ID"
+      }
+    },
+    "storage": {
+      "block_devices": {
+        "value": [
+          {
+            "name": "sda",
+            "size_bytes": 382496768,
+            "rotational": true,
+            "removable": false
+          },
+          {
+            "name": "sdb",
+            "size_bytes": 151486464,
+            "rotational": true,
+            "removable": false
+          },
+          {
+            "name": "sdc",
+            "size_bytes": 2147487744,
+            "rotational": true,
+            "removable": false
+          },
+          {
+            "name": "sdd",
+            "size_bytes": 1099511627776,
+            "rotational": true,
+            "removable": false
+          }
+        ],
+        "unit": null,
+        "status": "success",
+        "kind": "observed",
+        "source": "file:/sys/block/*/{size,queue/rotational,removable}",
+        "reason": null,
+        "note": "loop and ram devices excluded"
+      }
+    }
+  },
+  "limitations": [
+    "Snapshot at collection time: MemAvailable and since-boot counters change between runs.",
+    "cgroup v1 hierarchies are not interpreted (reported as incompatible).",
+    "cgroup CPU quota is a time-share limit; it does not imply dedicated physical cores.",
+    "Virtualization indicators come from the guest kernel/firmware; providers can hide or genericize them. 'is_virtualized' is a heuristic, not a measurement.",
+    "steal_ratio_since_boot is cumulative since boot; 0 can also mean the hypervisor does not report steal time.",
+    "GPU details are reported for NVIDIA via nvidia-smi only; other GPUs appear only as DRM vendor IDs.",
+    "Privacy redaction matches identifiers discoverable without root plus a generic MAC pattern; see execution.privacy for what was checked."
+  ]
+}

@@ -1,0 +1,1 @@
+rcsbench: configuration error: invalid manifest: $.inference.gpu_layers 0 offloads nothing: not a GPU run (use backend cpu)

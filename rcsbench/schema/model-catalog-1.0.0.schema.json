@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rcsbench:schema:model-catalog:1.0.0",
+  "title": "rcsbench model catalog for the adaptive probe profile, schema 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schema_version",
+    "catalog_id",
+    "catalog_version",
+    "description",
+    "reference_model",
+    "protocol",
+    "reserves",
+    "profiles",
+    "profiles_note",
+    "models"
+  ],
+  "properties": {
+    "schema": {
+      "const": "rcsbench.model-catalog"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "catalog_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,40}$"
+    },
+    "catalog_version": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "reference_model": {
+      "type": "string"
+    },
+    "profiles_note": {
+      "type": "string"
+    },
+    "protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "n_prompt",
+        "n_gen",
+        "repetitions",
+        "max_threads"
+      ],
+      "properties": {
+        "n_prompt": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "n_gen": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "repetitions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_threads": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "reserves": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ram_bytes",
+        "ram_fraction",
+        "vram_bytes",
+        "vram_fraction",
+        "backend_overhead_bytes",
+        "memory_margin_bytes",
+        "disk_margin_bytes"
+      ],
+      "properties": {
+        "ram_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "vram_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "backend_overhead_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "memory_margin_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "disk_margin_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ram_fraction": {
+          "type": "number",
+          "minimum": 0
+        },
+        "vram_fraction": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "min_usable_bytes",
+          "max_models",
+          "global_budget_s"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z0-9]{1,8}$"
+          },
+          "min_usable_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "max_models": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "global_budget_s": {
+            "type": "integer",
+            "minimum": 60
+          }
+        }
+      }
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "parameters_b",
+          "quantization",
+          "license",
+          "url_base",
+          "timeout_s",
+          "files",
+          "dims"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]{1,64}$"
+          },
+          "parameters_b": {
+            "type": "number",
+            "minimum": 0
+          },
+          "quantization": {
+            "type": "string"
+          },
+          "license": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url_base": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "timeout_s": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "size_bytes",
+                "sha256"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9._-]+\\.gguf$"
+                },
+                "size_bytes": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          },
+          "dims": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "layers",
+              "kv_heads",
+              "head_dim"
+            ],
+            "properties": {
+              "layers": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "kv_heads": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "head_dim": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+c05fe50b97cf2786b06b98d4aa5e66840d0223e03c6b58f8b59b2aa94da2ce4c  v1.1.0-cpu/bin/llama-bench
+7695ba546481fad69613dbf7de10db45a5df4cb4f6646ed9481c149a7d06aee0  v1.1.0-cpu/bin/llama-simple
+8069a34b95af1fe82e125c8f045d6804125d3312ad38e7c78b9613c6641c16fb  v1.1.0-cuda/bin/llama-bench
+c58513a4e3a792cc3e639661ae360c86a3b758491e011d7ff3e1bfc2b215a5a4  v1.1.0-cuda/bin/llama-simple

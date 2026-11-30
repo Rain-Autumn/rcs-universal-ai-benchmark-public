@@ -1,0 +1,9 @@
+74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db  local:models/qwen2.5-0.5b-instruct-q4_k_m.gguf
+626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d  local:models/qwen2.5-3b-instruct-q4_k_m.gguf
+82c36101256dc54442480b0ada66085338fa6ef3ab4d772fd03a9db396e226d0  local:runs/02-raw-llama-bench-0.5b/stderr.txt
+049228b04c03e5c5831e42eec26ac5c9a9062c8afdc3eaedcb967f398eefb5ef  local:runs/06-adaptive-dry-run/dry-run.json
+9320cad9be93deaffbe2fa532824af02033cbc6e4416aa0f4b81bf157eb6d41c  local:llama.cpp/build-cuda/bin/llama-bench
+3798b5a1c6dc38baba808fb990670dffaaf6941ffe91a968bb604dfb87916589  local:llama.cpp/build-cuda/bin/libggml-cuda.so
+3798b5a1c6dc38baba808fb990670dffaaf6941ffe91a968bb604dfb87916589  local:llama.cpp/build-cuda/bin/libggml-cuda.so.1
+3798b5a1c6dc38baba808fb990670dffaaf6941ffe91a968bb604dfb87916589  local:llama.cpp/build-cuda/bin/libggml-cuda.so.1.1.1
+417f085bc4b5c0d52ccec331b260d6ea78ac2060ba66a6fa5620a3b1a372238a  local:runs/02-raw-llama-bench-0.5b/stdout.json

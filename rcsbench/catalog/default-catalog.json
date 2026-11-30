@@ -1,0 +1,153 @@
+{
+  "schema": "rcsbench.model-catalog",
+  "schema_version": "1.0.0",
+  "catalog_id": "rcs-default",
+  "catalog_version": "1",
+  "description": "Default rcsbench adaptive catalog: Qwen2.5 Instruct GGUF Q4_K_M, pinned Hugging Face revisions and SHA-256 (checked 2026-11-28). The 3B model is under the Qwen Research License (non-commercial). Thresholds below are conservative heuristics chosen for safety, not measured capacity limits.",
+  "reference_model": "qwen2.5-0.5b-instruct-q4_k_m",
+  "protocol": {
+    "n_prompt": 128,
+    "n_gen": 32,
+    "repetitions": 3,
+    "max_threads": 8
+  },
+  "reserves": {
+    "ram_bytes": 2147483648,
+    "ram_fraction": 0.1,
+    "vram_bytes": 1073741824,
+    "vram_fraction": 0.1,
+    "backend_overhead_bytes": 536870912,
+    "memory_margin_bytes": 1073741824,
+    "disk_margin_bytes": 1073741824
+  },
+  "profiles": [
+    {
+      "name": "xs",
+      "min_usable_bytes": 0,
+      "max_models": 1,
+      "global_budget_s": 900
+    },
+    {
+      "name": "s",
+      "min_usable_bytes": 3221225472,
+      "max_models": 2,
+      "global_budget_s": 1800
+    },
+    {
+      "name": "m",
+      "min_usable_bytes": 6442450944,
+      "max_models": 3,
+      "global_budget_s": 2700
+    },
+    {
+      "name": "l",
+      "min_usable_bytes": 12884901888,
+      "max_models": 4,
+      "global_budget_s": 3600
+    },
+    {
+      "name": "xl",
+      "min_usable_bytes": 25769803776,
+      "max_models": 4,
+      "global_budget_s": 5400
+    }
+  ],
+  "profiles_note": "Heuristic grid: a profile is chosen from the usable memory of the placement (usable VRAM for a GPU backend, usable RAM for CPU) after reserves. It caps the number of models and the global time budget; each model is still checked individually before it runs.",
+  "models": [
+    {
+      "id": "qwen2.5-0.5b-instruct-q4_k_m",
+      "parameters_b": 0.5,
+      "quantization": "Q4_K_M",
+      "license": "apache-2.0",
+      "url_base": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/",
+      "timeout_s": 300,
+      "files": [
+        {
+          "name": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+          "size_bytes": 491400032,
+          "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+        }
+      ],
+      "dims": {
+        "layers": 24,
+        "kv_heads": 2,
+        "head_dim": 64
+      }
+    },
+    {
+      "id": "qwen2.5-3b-instruct-q4_k_m",
+      "parameters_b": 3,
+      "quantization": "Q4_K_M",
+      "license": "qwen-research",
+      "url_base": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/7dabda4d13d513e3e842b20f0d435c732f172cbe/",
+      "timeout_s": 600,
+      "files": [
+        {
+          "name": "qwen2.5-3b-instruct-q4_k_m.gguf",
+          "size_bytes": 2104932768,
+          "sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d"
+        }
+      ],
+      "dims": {
+        "layers": 36,
+        "kv_heads": 2,
+        "head_dim": 128
+      }
+    },
+    {
+      "id": "qwen2.5-7b-instruct-q4_k_m",
+      "parameters_b": 7,
+      "quantization": "Q4_K_M",
+      "license": "apache-2.0",
+      "url_base": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF/resolve/bb5d59e06d9551d752d08b292a50eb208b07ab1f/",
+      "timeout_s": 900,
+      "files": [
+        {
+          "name": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+          "size_bytes": 3993201344,
+          "sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db"
+        },
+        {
+          "name": "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",
+          "size_bytes": 689872288,
+          "sha256": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a"
+        }
+      ],
+      "dims": {
+        "layers": 28,
+        "kv_heads": 4,
+        "head_dim": 128
+      }
+    },
+    {
+      "id": "qwen2.5-14b-instruct-q4_k_m",
+      "parameters_b": 14,
+      "quantization": "Q4_K_M",
+      "license": "apache-2.0",
+      "url_base": "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct-GGUF/resolve/b466e1f8c07172155743e8e1307507d8a4f91fbd/",
+      "timeout_s": 900,
+      "files": [
+        {
+          "name": "qwen2.5-14b-instruct-q4_k_m-00001-of-00003.gguf",
+          "size_bytes": 3991999872,
+          "sha256": "a09ea5e7b1eafb1b30b241726c3cc3c905c96f14ad41e246ffa5f44e53904f68"
+        },
+        {
+          "name": "qwen2.5-14b-instruct-q4_k_m-00002-of-00003.gguf",
+          "size_bytes": 3989373504,
+          "sha256": "21b9457d079680d284e90ef69607c4b2d8ef64a09d4729cb7b5e1357bdba41ae"
+        },
+        {
+          "name": "qwen2.5-14b-instruct-q4_k_m-00003-of-00003.gguf",
+          "size_bytes": 1006737120,
+          "sha256": "c8d37006760a387a35216e070e6664d7da927f10be8eb870fef2e3d4833d9976"
+        }
+      ],
+      "dims": {
+        "layers": 48,
+        "kv_heads": 8,
+        "head_dim": 128
+      }
+    }
+  ]
+}

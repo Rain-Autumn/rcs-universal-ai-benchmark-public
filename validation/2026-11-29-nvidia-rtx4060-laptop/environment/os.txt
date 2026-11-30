@@ -1,0 +1,6 @@
+Debian GNU/Linux 13 (trixie)
+6.6.114.1-microsoft-standard-WSL2
+Python 3.13.5
+gcc (Debian 14.2.0-19) 14.2.0
+16
+Mem:      8139128832   629215232  7298813952    51548160   442908672  7509913600

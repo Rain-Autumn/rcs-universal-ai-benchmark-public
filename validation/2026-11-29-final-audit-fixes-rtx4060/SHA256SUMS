@@ -1,0 +1,9 @@
+bc5797918255560f840b14fee5c4d263d785653c1bbbfd15146dfe1a91069034  ./A-full.json
+0d926b88a362923dd6cc6fb30caf96b82df92b2e56cfab4f4b34a1707266697c  ./B-partial.json
+060587ad18de39ca8ce872ac641db5ccccc4118c6eead62df1989e413d5d478a  ./C-gpu-layers-0-refused.txt
+fe10acd66e45c6a6659bf71fcb65551461ed14bd0b442c1b76e6290cf5bb4c41  ./D-manifest-gpu-layers-0-refused.txt
+24f6c7eac6b77706da1a84f91a7c642bbd794aeba66c749dc10ac542392f5b4d  ./engine-log-excerpt-ngl0.txt
+9000c18f7e6c66bb09cb45386cff4e9737c473ed60584edc543637f36370e5b1  ./engine-log-excerpt-ngl10.txt
+236dad19aef1ef6107133a76b590f7060d4046cccf1bbdc792c62d6f92b2ebf6  ./engine-log-excerpt-ngl999.txt
+b8f114a65ec08d89704e904a095651e7c493ae8a9cb22bbef3ff98349a5bf504  ./gpumon.csv
+e0276973d933c16dfeca5156a7e8e8b416ba673723f400cf62e4f2f4c9be52e2  ./LOCAL-ONLY-SHA256SUMS

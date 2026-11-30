@@ -1,0 +1,786 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rcsbench:schema:results:1.0.0",
+  "title": "rcsbench hardware benchmark results, schema 1.0.0",
+  "description": "Results of a hw profile campaign. The embedded inventory follows rcsbench.inventory 1.0.0 and is validated separately.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schema_version",
+    "tool",
+    "protocol",
+    "campaign_id",
+    "run_id",
+    "started_at",
+    "finished_at",
+    "outcome",
+    "config",
+    "threads",
+    "tools",
+    "storage",
+    "budgets",
+    "safety",
+    "scenarios",
+    "inventory",
+    "execution",
+    "limitations"
+  ],
+  "properties": {
+    "schema": {
+      "const": "rcsbench.results"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "const": "rcsbench"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "profile",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "const": "hw"
+        },
+        "profile": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "campaign_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Za-z0-9._-]{1,64}$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "started_at": {
+      "$ref": "#/$defs/utc"
+    },
+    "finished_at": {
+      "$ref": "#/$defs/utc"
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "completed",
+        "user_interrupted",
+        "time_budget_exhausted",
+        "scenarios_success",
+        "scenarios_total"
+      ],
+      "properties": {
+        "completed": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "user_interrupted": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "time_budget_exhausted": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "scenarios_success": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scenarios_total": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "config": {
+      "type": "object"
+    },
+    "threads": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "T",
+        "basis",
+        "flags"
+      ],
+      "properties": {
+        "T": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "basis": {
+          "type": "string"
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "tools": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "available",
+          "version",
+          "reason_code",
+          "reason"
+        ],
+        "properties": {
+          "available": {
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason_code": {
+            "enum": [
+              null,
+              "tool_missing",
+              "feature_missing",
+              "insufficient_resources",
+              "not_authorized",
+              "time_budget_exhausted",
+              "write_budget_exhausted",
+              "user_interrupt",
+              "safety_stop",
+              "timeout",
+              "tool_error",
+              "parse_error"
+            ]
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "storage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scratch",
+        "preparation",
+        "write_budget_bytes",
+        "writes_logical_bytes",
+        "writes_physical_note",
+        "device_writes_observed_bytes",
+        "device_writes_note"
+      ],
+      "properties": {
+        "scratch": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "preparation": {
+          "$ref": "#/$defs/run"
+        },
+        "write_budget_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "writes_logical_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "writes_physical_note": {
+          "type": "string"
+        },
+        "device_writes_observed_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "device_writes_note": {
+          "type": "string"
+        }
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "time_budget_s",
+        "time_used_s"
+      ],
+      "properties": {
+        "time_budget_s": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "time_used_s": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "safety": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "applied",
+        "not_hard_limits"
+      ],
+      "properties": {
+        "applied": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "not_hard_limits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/scenario"
+      }
+    },
+    "inventory": {
+      "type": "object"
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "privacy"
+      ],
+      "properties": {
+        "privacy": {
+          "type": "object"
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "utc": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "index",
+        "role",
+        "executed",
+        "status",
+        "reason_code",
+        "reason",
+        "started_at",
+        "duration_s",
+        "returncode",
+        "metrics",
+        "conditions",
+        "flags",
+        "write_bytes_accounted",
+        "write_accounting"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "role": {
+          "enum": [
+            "warmup",
+            "measure",
+            "preparation"
+          ]
+        },
+        "executed": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "status": {
+          "enum": [
+            "success",
+            "failed",
+            "incompatible",
+            "unavailable",
+            "timeout",
+            "interrupted"
+          ]
+        },
+        "reason_code": {
+          "enum": [
+            null,
+            "tool_missing",
+            "feature_missing",
+            "insufficient_resources",
+            "not_authorized",
+            "time_budget_exhausted",
+            "write_budget_exhausted",
+            "user_interrupt",
+            "safety_stop",
+            "timeout",
+            "tool_error",
+            "parse_error"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "started_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "duration_s": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "returncode": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "value",
+              "unit"
+            ],
+            "properties": {
+              "value": {
+                "type": "number"
+              },
+              "unit": {
+                "enum": [
+                  "events/s",
+                  "ms",
+                  "MiB/s",
+                  "ops/s",
+                  "IOPS",
+                  "us",
+                  "s",
+                  "B"
+                ]
+              }
+            }
+          }
+        },
+        "conditions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "steal",
+              "load",
+              "short_run"
+            ]
+          }
+        },
+        "write_bytes_accounted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "write_accounting": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "stat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit",
+        "n",
+        "mean",
+        "median",
+        "stdev",
+        "cv",
+        "min",
+        "max",
+        "values"
+      ],
+      "properties": {
+        "unit": {
+          "enum": [
+            "events/s",
+            "ms",
+            "MiB/s",
+            "ops/s",
+            "IOPS",
+            "us",
+            "s",
+            "B"
+          ]
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mean": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "median": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "stdev": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "cv": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "min": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "name",
+        "family",
+        "tool",
+        "tool_version",
+        "description",
+        "command",
+        "timeout_s",
+        "rlimit_cpu_s",
+        "planned_write_bytes_per_run",
+        "metric_units",
+        "status",
+        "reason_code",
+        "reason",
+        "flags",
+        "conditions",
+        "conditions_hash",
+        "runs",
+        "stats"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9.]+$"
+        },
+        "version": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "family": {
+          "enum": [
+            "cpu",
+            "mem",
+            "io"
+          ]
+        },
+        "tool": {
+          "enum": [
+            "sysbench",
+            "fio"
+          ]
+        },
+        "tool_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "command": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "timeout_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rlimit_cpu_s": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "planned_write_bytes_per_run": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "metric_units": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "events/s",
+              "ms",
+              "MiB/s",
+              "ops/s",
+              "IOPS",
+              "us",
+              "s",
+              "B"
+            ]
+          }
+        },
+        "status": {
+          "enum": [
+            "success",
+            "failed",
+            "incompatible",
+            "unavailable",
+            "timeout",
+            "interrupted"
+          ]
+        },
+        "reason_code": {
+          "enum": [
+            null,
+            "tool_missing",
+            "feature_missing",
+            "insufficient_resources",
+            "not_authorized",
+            "time_budget_exhausted",
+            "write_budget_exhausted",
+            "user_interrupt",
+            "safety_stop",
+            "timeout",
+            "tool_error",
+            "parse_error"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "cpu_budget_unknown",
+              "quota_limited",
+              "non_default_parameters",
+              "cache_influenced",
+              "fs_type_unknown"
+            ]
+          }
+        },
+        "conditions": {
+          "type": "object"
+        },
+        "conditions_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{16}$"
+        },
+        "runs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/run"
+          }
+        },
+        "stats": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/stat"
+          }
+        }
+      }
+    },
+    "scratch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authorized",
+        "fs_type",
+        "available_bytes",
+        "size_bytes",
+        "o_direct",
+        "libaio",
+        "status",
+        "reason_code",
+        "reason"
+      ],
+      "properties": {
+        "authorized": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "fs_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "available_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "size_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "o_direct": {
+          "enum": [
+            0,
+            1,
+            null
+          ]
+        },
+        "libaio": {
+          "enum": [
+            0,
+            1,
+            null
+          ]
+        },
+        "status": {
+          "enum": [
+            "success",
+            "failed",
+            "incompatible",
+            "unavailable",
+            "timeout",
+            "interrupted"
+          ]
+        },
+        "reason_code": {
+          "enum": [
+            null,
+            "tool_missing",
+            "feature_missing",
+            "insufficient_resources",
+            "not_authorized",
+            "time_budget_exhausted",
+            "write_budget_exhausted",
+            "user_interrupt",
+            "safety_stop",
+            "timeout",
+            "tool_error",
+            "parse_error"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

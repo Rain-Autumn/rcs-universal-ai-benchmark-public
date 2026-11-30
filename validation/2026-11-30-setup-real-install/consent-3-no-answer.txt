@@ -1,0 +1,16 @@
+RCS Benchmark - llama.cpp engine setup
+
+Engines found: none (no --engine, no llama-bench in PATH, nothing in the managed directory)
+Current engine: none compatible
+Latest stable release: v1.1.0 (commit 171527522610996f5f0acf12334e185156ca8f44, published 2026-11-26T09:16:47Z, source https://github.com/ggml-org/llama.cpp.git)
+Proposed backend: cpu (requested)
+Destination: ~/.local/share/rcsbench/engines/v1.1.0-cpu (user directory managed by RCS; existing engines are kept)
+Operations after your consent:
+  1. download: shallow git clone of tag v1.1.0 from https://github.com/ggml-org/llama.cpp.git (HTTPS) into a staging directory
+  2. verify that the clone is commit 171527522610996f5f0acf12334e185156ca8f44
+  3. compile with CMake (CPU, targets llama-bench and llama-simple; several minutes)
+  4. check the new engine (version, options, devices) before activating it
+  5. activate it in its own directory; nothing else is changed; staging files are removed
+Do you authorize this installation? [y/N] Declined: nothing was changed.
+
+[exit status 0]
